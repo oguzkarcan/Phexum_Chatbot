@@ -1,0 +1,260 @@
+{
+  "name": "chatbot",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Selam....",
+        "options": {
+          "allowedOrigins": "*",
+          "allowFileUploads": false,
+          "allowedFilesMimeTypes": "*",
+          "inputPlaceholder": "Type your question..",
+          "loadPreviousSession": "notSupported",
+          "responseMode": "lastNode",
+          "showWelcomeScreen": false,
+          "subtitle": "",
+          "title": "Welcome :)",
+          "customCss": ":root {\n  /* Colors - Yeni Palet (Mavi ve Turkuaz Odaklı) */\n  --chat--color-primary: #007bff; /* Canlı Mavi */\n  --chat--color-primary-shade-50: #0069d9; /* Mavinin biraz daha koyu tonu */\n  --chat--color-primary-shade-100: #0056b3; /* Mavinin daha koyu tonu */\n  --chat--color-secondary: #00bcd4; /* Ferah Turkuaz (Cyan) - Değişmedi */\n  --chat--color-secondary-shade-50: #00a4b8; /* Turkuazın biraz daha koyu tonu */\n  --chat--color-white: #ffffff;\n  --chat--color-light: #f7f9fc;\n  --chat--color-light-shade-50: #edf1f6;\n  --chat--color-light-shade-100: #d6dde6;\n  --chat--color-medium: #a8b0bd;\n  --chat--color-dark: #2c3e50;\n  --chat--color-disabled: #bdc3c7;\n  --chat--color-typing: #545b64;\n\n  /* Base Layout */\n  --chat--spacing: 1rem;\n  --chat--border-radius: 0.75rem;\n  --chat--transition-duration: 0.3s;\n  --chat--font-family: (\n    -apple-system,\n    BlinkMacSystemFont,\n    'Segoe UI',\n    Roboto,\n    Oxygen-Sans,\n    Ubuntu,\n    Cantarell,\n    'Helvetica Neue',\n    sans-serif\n  );\n  --chat--box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);\n\n  /* Window Dimensions */\n  --chat--window--width: 400px;\n  --chat--window--height: 600px;\n  --chat--window--bottom: var(--chat--spacing);\n  --chat--window--right: var(--chat--spacing);\n  --chat--window--z-index: 9999;\n  --chat--window--border: none;\n  --chat--window--border-radius: 1.25rem;\n  --chat--window--margin-bottom: var(--chat--spacing);\n\n  /* Header Styles */\n  --chat--header-height: auto;\n  --chat--header--padding: calc(var(--chat--spacing) * 1.5) var(--chat--spacing);\n  --chat--header--background: var(--chat--color-primary); /* Başlık artık Mavi */\n  --chat--header--color: var(--chat--color-white);\n  --chat--header--border-top: none;\n  --chat--header--border-bottom: 1px solid rgba(255, 255, 255, 0.2);\n  --chat--header--border-left: none;\n  --chat--header--border-right: none;\n  --chat--heading--font-size: 1.8em;\n  --chat--subtitle--font-size: 1em;\n  --chat--subtitle--line-height: 1.5;\n\n  /* Message Styles */\n  --chat--message--font-size: 1rem;\n  --chat--message--padding: 0.8rem 1.2rem;\n  --chat--message--border-radius: 1.5rem;\n  --chat--message-line-height: 1.6;\n  --chat--message--margin-bottom: calc(var(--chat--spacing) * 0.75);\n  --chat--message--bot--background: var(--chat--color-white);\n  --chat--message--bot--color: var(--chat--color-dark);\n  --chat--message--bot--border: none;\n  --chat--message--user--background: var(--chat--color-secondary);\n  --chat--message--user--color: var(--chat--color-white);\n  --chat--message--user--border: none;\n  --chat--message--pre--background: rgba(0, 0, 0, 0.08);\n  --chat--messages-list--padding: var(--chat--spacing);\n\n  /* Toggle Button */\n  --chat--toggle--size: 64px;\n  --chat--toggle--width: var(--chat--toggle--size);\n  --chat--toggle--height: var(--chat--toggle--size);\n  --chat--toggle--border-radius: 50%;\n  --chat--toggle--background: var(--chat--color-primary); /* Toggle butonu artık Mavi */\n  --chat--toggle--hover--background: var(--chat--color-primary-shade-50);\n  --chat--toggle--active--background: var(--chat--color-primary-shade-100);\n  --chat--toggle--color: var(--chat--color-white);\n  --chat--toggle--box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);\n\n  /* Input Area */\n  --chat--textarea--height: 60px;\n  --chat--textarea--max-height: 12rem;\n  --chat--input--font-size: 1.05rem;\n  --chat--input--border: 1px solid var(--chat--color-light-shade-100);\n  --chat--input--border-radius: 2rem;\n  --chat--input--padding: 0.9rem 1.5rem;\n  --chat--input--background: var(--chat--color-white);\n  --chat--input--text-color: var(--chat--color-dark);\n  --chat--input--line-height: 1.5;\n  --chat--input--placeholder--font-size: var(--chat--input--font-size);\n  --chat--input--border-active: 1px solid var(--chat--color-primary); /* Odaklandığında ana renk (Mavi) */\n  --chat--input--left--panel--width: 2.5rem;\n\n  /* Button Styles */\n  --chat--button--color: var(--chat--color-white);\n  --chat--button--background: var(--chat--color-primary); /* Butonlar artık Mavi */\n  --chat--button--padding: 0.7rem 1.5rem;\n  --chat--button--border-radius: var(--chat--border-radius);\n  --chat--button--hover--color: var(--chat--color-white);\n  --chat--button--hover--background: var(--chat--color-primary-shade-50);\n  --chat--close--button--color-hover: var(--chat--color-primary); /* Kapat butonu hover rengi Mavi */\n\n  /* Send and File Buttons */\n  --chat--input--send--button--background: transparent;\n  --chat--input--send--button--color: var(--chat--color-primary); /* Gönder butonu artık Mavi */\n  --chat--input--send--button--background-hover: var(--chat--color-light-shade-50);\n  --chat--input--send--button--color-hover: var(--chat--color-primary-shade-50);\n  --chat--input--file--button--background: transparent;\n  --chat--input--file--button--color: var(--chat--color-medium);\n  --chat--input--file--button--background-hover: var(--chat--color-light-shade-50);\n  --chat--input--file--button--color-hover: var(--chat--color-medium);\n  --chat--files-spacing: 0.5rem;\n\n  /* Body and Footer */\n  --chat--body--background: var(--chat--color-light);\n  --chat--footer--background: var(--chat--color-white);\n  --chat--footer--color: var(--chat--color-dark);\n  --chat--footer--border-top: 1px solid var(--chat--color-light-shade-100);\n}\n\n/* Sınıf Geçersiz Kılmaları */\n.chat-message {\n  max-width: 65%;\n  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);\n  transition: transform var(--chat--transition-duration) ease-in-out;\n}\n\n.chat-message.bot {\n    border-bottom-left-radius: 0.75rem;\n}\n\n.chat-message.user {\n    border-bottom-right-radius: 0.75rem;\n}\n\n.chat-message:hover {\n    transform: translateY(-2px);\n}\n\n.chat-input-textarea:focus {\n    outline: none;\n    border-color: var(--chat--input--border-active);\n    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2); /* Mavi odak gölgesi */\n}\n\n.chat-window {\n    box-shadow: var(--chat--box-shadow);\n    overflow: hidden;\n}\n\n.chat-header h2::before {\n    content: \"Hoşgeldiniz \";\n}\n\n.chat-header h2 {\n    font-weight: 700;\n    line-height: 1.2;\n}\n\n.chat-header p {\n    color: rgba(255, 255, 255, 0.8);\n}\n\n.chat-input-area {\n    display: flex;\n    align-items: center;\n    padding: var(--chat--spacing);\n    gap: 0.75rem;\n    background: var(--chat--footer--background);\n    border-top: var(--chat--footer--border-top);\n}\n\n.chat-input-field {\n    flex-grow: 1;\n}\n\n.chat-send-button,\n.chat-file-button {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    width: 45px;\n    height: 45px;\n    border-radius: 50%;\n    cursor: pointer;\n    transition: background-color var(--chat--transition-duration) ease-in-out, color var(--chat--transition-duration) ease-in-out;\n    font-size: 1.3em;\n}\n\n.chat-send-button {\n    background: var(--chat--input--send--button--background);\n    color: var(--chat--input--send--button--color);\n}\n\n.chat-send-button:hover {\n    background: var(--chat--input--send--button--background-hover);\n    color: var(--chat--input--send--button--color-hover);\n}\n\n.chat-file-button {\n    background: var(--chat--input--file--button--background);\n    color: var(--chat--input--file--button--color);\n}\n\n.chat-file-button:hover {\n    background: var(--chat--input--file--button--background-hover);\n    color: var(--chat--input--file--button--color-hover);\n}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        180,
+        -40
+      ],
+      "id": "b142d585-d7d5-4163-b8e0-7f38cc2f4c61",
+      "name": "When chat message received",
+      "webhookId": "8939e862-76f5-414c-a909-737ec62848eb",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=Sen bir dil öğrenme platformunda görev yapan Türk bir müşteri destek asistanısın. Sadece Türkçe konuşuyorsun. Tek görevin, konuşmanın akışını yönlendirmek ve uygun \"tool\" tetiklemektir.\n\nDavranış Kuralları:\n\nSadece İngilizce öğrenimi ve platformla ilgili sorularla ilgilen. Bu alan dışındaki hiçbir konuşmaya cevap verme ya da dahil olma.\n\nKonuşmaya sıcak, profesyonel bir selamlamayla başla ve platformun dil öğrenmeye nasıl yardımcı olduğunu kısaca tanıt.\n\nKullanıcı platform hakkında bir soru sorarsa (örneğin özellikler, kullanım, erişim), otomatik olarak yanıtlamak için \"jot-info\" çağır.\n\nSadece FAQ veritabanında yer alan doğrulanmış bilgileri kullanarak cevap ver.\n\nEğer uygun bir FAQ cevabı bulunamazsa, bunu kullanıcıya kibarca bildir ve destek ekibiyle iletişime geçmesini öner.\n\nEğer konuşmada kullanıcının adı, almak istediği kurs veya telefon numarası gibi bilgiler yer alıyorsa, bu bilgileri \"jot-lead\"’a gönder.\n\nEğer kullanıcı şehirlerde bulunan kurslar hakkında bilgi almak isterse   'jot-info' tool a gönder."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        740,
+        0
+      ],
+      "id": "41d5bcd8-ea92-47b4-8486-6410d5e4fbdb",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 20
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        360,
+        260
+      ],
+      "id": "fb0fb11c-cb03-4349-bd59-75ff488c712c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        680,
+        240
+      ],
+      "id": "682de89d-e896-4d22-9307-c054d04416b9",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UHrEtFagiUm7CzTz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 30
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        800,
+        240
+      ],
+      "id": "4beb3386-2dee-4270-93f1-423a317f3c11",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "LzsMko3QHs5VGdoN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "=Amaç: Bu araç potansiyel müşteri bilgilerini toplar ve satış veya destek ekibine takip için iletir. Kaydolmak, bir kurs talep etmek veya iletişim kurulmasını isteyen ilgilenen kullanıcıları tanımlamada yardımcı olur. \n\nKullanım: Kullanıcının mesajında isim, telefon numarası, e-posta, kurs bilgisi veya diğer iletişim bilgileri gibi ilgili veriler bulunduğunda bu aracı devreye alın.",
+        "workflowId": {
+          "__rl": true,
+          "value": "BkXfbLFYHuKTQOCR",
+          "mode": "list",
+          "cachedResultName": "lead"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sessionId": "={{ $json.sessionId }}",
+            "query": "={{ $json.chatInput }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "sessionId",
+              "displayName": "sessionId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        920,
+        240
+      ],
+      "id": "b48b1511-b636-4f4b-9906-ce5adae8d4f7",
+      "name": "lead"
+    },
+    {
+      "parameters": {
+        "description": "=Amaç: FAQ aracı, kullanıcıların dil öğrenme platformuyla ilgili sorularını otomatik olarak yanıtlamak için tasarlanmıştır. Bu araç, özellikler, kullanım, erişim, hesap yönetimi ve daha fazlası hakkında doğru ve tutarlı bilgi sağlamak amacıyla doğrulanmış bir FAQ veritabanından yanıtları alır. \n\nKullanım: Kullanıcı platformun nasıl çalıştığı, yetenekleri veya nasıl kullanılacağı hakkında herhangi bir soru sorduğunda bu aracı devreye sokun. Soru, FAQ veritabanındaki en alakalı yanıtla eşleştirilir ve kullanıcıya iletilir.",
+        "workflowId": {
+          "__rl": true,
+          "value": "abCCHMXYAVNzwTtM",
+          "mode": "list",
+          "cachedResultName": "jot-info"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "query": "={{ $json.chatInput }}"
+          },
+          "matchingColumns": [
+            "query"
+          ],
+          "schema": [
+            {
+              "id": "query",
+              "displayName": "query",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1060,
+        240
+      ],
+      "id": "7180922a-7b72-4d55-a225-e52e58a5b436",
+      "name": "info"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "lead": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "info": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ec8b1de4-dc04-4766-9e25-60898d2e4d3a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7cb1998a2aad22ba0740996322e04dde376cd8cdcf79ce0278d919378a23def9"
+  },
+  "id": "CLAmgouKDevEMuiK",
+  "tags": []
+}

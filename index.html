@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siteme Entegre Chatbot</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-teal-100 flex items-center justify-center min-h-screen p-8">
+
+    <!-- Ana Konteyner -->
+    <div class="bg-white rounded-3xl shadow-2xl p-8 md:p-12 w-full max-w-4xl flex flex-col md:flex-row gap-8 items-center">
+        
+        <!-- Metin ve Açıklama Alanı -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left flex-1">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-4 leading-tight">Chatbot'u Sitenize Entegre Edin</h1>
+            <p class="text-lg text-gray-600 mb-8 max-w-xl">
+                Hazırladığınız chatbot'u web sitenize kolayca ekleyin. Bu arayüz, botun nasıl görüneceğine dair bir önizleme sunar.
+            </p>
+        </div>
+
+        <!-- Chatbot Iframe'i -->
+        <div class="w-full md:w-1/2 h-[70vh] bg-gray-100 rounded-2xl shadow-xl overflow-hidden border-4 border-gray-200">
+            <iframe 
+                src="https://octopus-enabling-chipmunk.ngrok-free.app/webhook/8939e862-76f5-414c-a909-737ec62848eb/chat" 
+                title="Embedded Chatbot" 
+                class="w-full h-full border-none">
+            </iframe>
+        </div>
+
+    </div>
+
+</body>
+</html>

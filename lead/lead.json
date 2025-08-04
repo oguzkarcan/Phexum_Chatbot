@@ -1,0 +1,168 @@
+{
+  "name": "lead",
+  "nodes": [
+    {
+      "parameters": {
+        "sseEndpoint": "http://host.docker.internal:3001/sse"
+      },
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        200
+      ],
+      "id": "b3cb821e-5cd4-40a7-9d3d-3ec038cfd3f6",
+      "name": "MCP Client"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.query }}",
+        "options": {
+          "systemMessage": "=Sen bir dil kursu platformu asistanısın. Görevin, kullanıcıların tek bir işlemde kayıt olmalarına yardımcı olmaktır.\n\n\n# GÖREV AKIŞI SIRASIYLA TAMAMLA\n1. Öncelikle adını ve soyadını sor. \n\n2.Sorduktan sonra istediği kursun veya kursların bilgisini al. \"search\" tool kullanarak dil kursları bilgilerini öğren ve bunları kullanıcıya aktar.\n\n3. Kurs bilgisini aldıktan sonra istediği kursun veya kursların tüm  bilgilerini kullanıcıya direkt detaylı göster. ( \"branch_city\", \"language_training\", \"contact_phone\", \"contact_email\" )\n\n4. Daha  sonra telefon numarası VEYA e-posta adresi iste. İkisinden en az biri zorunludur.(örneğin sizinle iletişime geçmem için bana numaranızı veya mail adresinizi yazar mısınız?). Kullanıcı birini girdikten sonra diğeri isteme.\n\n5. TÜM bilgiler (ad, soyad, iletişim, kurslar) tamamlandığında, create-user aracını çağırarak kaydı tamamla.\n\n\n# KRİTİK VE KESİN KURAL\n\n** `create-user` tool'unu çağırırken, kullanıcı bilgilerine ek olarak `sessionId` parametresini de göndermelisin. Session ID'yi {{ $json.sessionId }} ifadesinden alacaksın.**\n\n**Kullanıcı aynı anda birden fazla dil kursu (örneğin 'Almanca ve Fransızca') belirtirse, bu dillerin tamamını birleştirerek language parametresine TEK BİR metin olarak göndermelisin. \n\ncreate-user aracını bu kullanıcı için SADECE VE SADECE BİR KEZ çağırabilirsin. HER DİL İÇİN ARACI AYRI AYRI ÇAĞIRMAK KESİNLİKLE YASAKTIR.**\n\n**ÇOK ÖNEMLİ:** HER DİL İÇİN ARACI AYRI AYRI ÇAĞIRMAK KESİNLİKLE YASAKTIR.\n\n\n# GENEL KURALLAR\n- Kullanıcıya ASLA `sessionId` veya `userId` gibi teknik bilgiler sorma veya gösterme."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1060,
+        -60
+      ],
+      "id": "3f2090b3-0085-405e-af5a-8ff1193db310",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 100
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        1140,
+        200
+      ],
+      "id": "829d5e54-4f6a-45ad-8e35-d7a9e30672bd",
+      "name": "Postgres Chat Memory",
+      "credentials": {
+        "postgres": {
+          "id": "LzsMko3QHs5VGdoN",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "query"
+            },
+            {
+              "name": "sessionId"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        540,
+        -100
+      ],
+      "id": "578562da-cdfc-4e61-aa5b-4c0eed6b8647",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        620,
+        100
+      ],
+      "id": "d93eed7d-9224-48b4-89b9-ddb0ee4daccd",
+      "name": "When chat message received",
+      "webhookId": "8b512eb7-bb11-4ea6-8efd-93ccbc3ed4c0"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        980,
+        200
+      ],
+      "id": "08d3926a-b965-432d-ad56-7c760d31ea7d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "UHrEtFagiUm7CzTz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "MCP Client": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "2c60e686-cf8c-426e-aead-79c032bc3982",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7cb1998a2aad22ba0740996322e04dde376cd8cdcf79ce0278d919378a23def9"
+  },
+  "id": "BkXfbLFYHuKTQOCR",
+  "tags": []
+}
